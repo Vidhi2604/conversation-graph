@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
-import { fetchCallData } from '@/lib/nurix-api'
-import { transformAndEnrich } from '@/lib/enrichment'
+import { buildJourneyFromPhone } from '@/lib/enrichment'
 
 const paramsSchema = z.object({
-  id: z.string().min(1, 'Call ID must not be empty'),
+  id: z.string().min(1, 'Phone number must not be empty'),
 })
 
 export async function GET(
@@ -14,26 +13,29 @@ export async function GET(
   const parsed = paramsSchema.safeParse(params)
   if (!parsed.success) {
     return NextResponse.json(
-      { error: 'Invalid call ID', details: parsed.error.flatten() },
+      { error: 'Invalid phone number', details: parsed.error.flatten() },
       { status: 400 }
     )
   }
 
-  const { id } = parsed.data
+  const phone = decodeURIComponent(parsed.data.id)
 
   try {
-    // Use mock fallback when Nurix API is not configured
-    const rawData = process.env.NURIX_API_KEY
-      ? await fetchCallData(id)
-      : { id }
-    const journey = await transformAndEnrich(rawData)
+    const journey = await buildJourneyFromPhone(phone)
     return NextResponse.json(journey)
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Unknown error'
-    console.error(`[journey/${id}] upstream error:`, message)
+    console.error(`[journey/${phone}] error:`, message)
+
+    const status =
+      message.includes('No user found') ||
+      message.includes('No interactions') ||
+      message.includes('AgentX 404')
+        ? 404
+        : 500
     return NextResponse.json(
-      { error: 'Failed to fetch or enrich journey data', details: message },
-      { status: 500 }
+      { error: 'Failed to build journey', details: message },
+      { status }
     )
   }
 }

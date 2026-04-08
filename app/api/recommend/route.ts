@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { recommendAction } from '@/lib/claude'
-import { getMockJourney } from '@/lib/enrichment'
+import { buildJourneyFromPhone } from '@/lib/enrichment'
 
 const bodySchema = z.object({
-  journey_id: z.string().min(1, 'journey_id must not be empty'),
+  phone: z.string().min(1, 'Phone number must not be empty'),
 })
 
 export async function POST(request: NextRequest) {
@@ -24,7 +24,7 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const journey = getMockJourney(parsed.data.journey_id)
+    const journey = await buildJourneyFromPhone(parsed.data.phone)
     const recommendation = await recommendAction(journey)
     return NextResponse.json({ recommendation })
   } catch (err) {

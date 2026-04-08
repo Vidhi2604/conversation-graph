@@ -3,17 +3,17 @@
 import { useState, type FormEvent } from 'react'
 
 interface QueryInterfaceProps {
-  journeyId: string
+  phone: string
 }
 
 const SUGGESTED_QUESTIONS = [
-  'Why did this user drop off?',
-  'How many touchpoints before conversion?',
-  'What was the turning point in this journey?',
-  'Which agent performed best?',
+  'Why did this user need so many calls?',
+  'Which agent handled the calls best?',
+  'What are the recurring issues in this journey?',
+  'Summarize this customer\'s experience.',
 ]
 
-export default function QueryInterface({ journeyId }: QueryInterfaceProps) {
+export default function QueryInterface({ phone }: QueryInterfaceProps) {
   const [question, setQuestion] = useState('')
   const [answer, setAnswer] = useState('')
   const [loading, setLoading] = useState(false)
@@ -32,7 +32,7 @@ export default function QueryInterface({ journeyId }: QueryInterfaceProps) {
       const res = await fetch('/api/query', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ journey_id: journeyId, question: q }),
+        body: JSON.stringify({ phone, question: q }),
       })
 
       if (!res.ok) {

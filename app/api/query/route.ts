@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { queryJourney } from '@/lib/claude'
-import { getMockJourney } from '@/lib/enrichment'
+import { buildJourneyFromPhone } from '@/lib/enrichment'
 
 const bodySchema = z.object({
-  journey_id: z.string().min(1, 'journey_id must not be empty'),
+  phone: z.string().min(1, 'Phone number must not be empty'),
   question: z
     .string()
     .min(1, 'Question must not be empty')
@@ -27,13 +27,11 @@ export async function POST(request: NextRequest) {
     )
   }
 
-  const { journey_id, question } = parsed.data
+  const { phone, question } = parsed.data
 
   try {
-    // TODO: swap getMockJourney for real fetch+enrich once Nurix API shape is confirmed
-    const journey = getMockJourney(journey_id)
+    const journey = await buildJourneyFromPhone(phone)
     const answer = await queryJourney(journey, question)
-
     return NextResponse.json({ answer })
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Unknown error'

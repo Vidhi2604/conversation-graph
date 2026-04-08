@@ -6,7 +6,8 @@ export default function NotFound() {
       <p className="text-5xl font-bold text-slate-700">404</p>
       <p className="text-lg font-medium text-slate-300">Journey not found</p>
       <p className="text-sm text-slate-500">
-        That Call ID or User ID didn&apos;t return any data.
+        No customer was found for that phone number in this workspace, or the number format is
+        wrong.
       </p>
       <Link
         href="/"

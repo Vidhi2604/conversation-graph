@@ -11,10 +11,12 @@ const SENTIMENT_COLOR: Record<string, string> = {
 }
 
 const OUTCOME_COLOR: Record<string, string> = {
-  converted: 'text-emerald-400',
+  completed: 'text-emerald-400',
   dropped: 'text-red-400',
+  transferred: 'text-amber-400',
   follow_up_needed: 'text-amber-400',
   in_progress: 'text-blue-400',
+  failed: 'text-red-400',
 }
 
 interface MetricCardProps {
@@ -31,37 +33,46 @@ function MetricCard({ label, value, valueClass = 'text-slate-100', sub }: Metric
         {label}
       </p>
       <p className={`text-2xl font-bold ${valueClass}`}>{value}</p>
-      {sub && <p className="text-xs text-slate-600 mt-0.5 capitalize">{sub.replace('_', ' ')}</p>}
+      {sub && <p className="text-xs text-slate-600 mt-0.5 capitalize">{sub.replace(/_/g, ' ')}</p>}
     </div>
   )
 }
 
-export default function JourneyInsights({ insights }: JourneyInsightsProps) {
-  const dropOffLabel = insights.drop_off_point
-    ? `${insights.drop_off_point.type} via ${insights.drop_off_point.channel}`
-    : null
+function formatDuration(seconds: number): string {
+  if (seconds < 60) return `${seconds}s`
+  const mins = Math.floor(seconds / 60)
+  const secs = seconds % 60
+  return secs > 0 ? `${mins}m ${secs}s` : `${mins}m`
+}
 
+export default function JourneyInsights({ insights }: JourneyInsightsProps) {
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
       <MetricCard
         label="Touchpoints"
         value={String(insights.total_touchpoints)}
-        sub={`Entry: ${insights.entry_point.channel}`}
+        sub={`${insights.agents_involved.length} agent${insights.agents_involved.length > 1 ? 's' : ''}`}
       />
       <MetricCard
         label="Outcome"
-        value={insights.journey_outcome?.replace('_', ' ') ?? 'Unknown'}
+        value={insights.journey_outcome?.replace(/_/g, ' ') ?? 'Unknown'}
         valueClass={OUTCOME_COLOR[insights.journey_outcome ?? ''] ?? 'text-slate-400'}
       />
       <MetricCard
-        label="Overall Sentiment"
+        label="Sentiment"
         value={insights.overall_sentiment}
         valueClass={SENTIMENT_COLOR[insights.overall_sentiment] ?? 'text-slate-400'}
       />
       <MetricCard
-        label="Drop-off"
-        value={dropOffLabel ?? 'None'}
-        valueClass={dropOffLabel ? 'text-red-400 text-base font-semibold mt-1' : 'text-emerald-400'}
+        label="Total Talk Time"
+        value={formatDuration(insights.total_duration_seconds)}
+      />
+      <MetricCard
+        label="Agents"
+        value={
+          insights.agents_involved.length > 0 ? insights.agents_involved.join(', ') : '—'
+        }
+        valueClass="text-sm text-slate-300 font-medium mt-1"
       />
     </div>
   )

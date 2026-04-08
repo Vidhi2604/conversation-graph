@@ -137,7 +137,8 @@ export async function queryJourney(journey: Journey, question: string): Promise<
   try {
     const journeySummary = {
       user_id: journey.user_id,
-      call_id: journey.call_id,
+      phone_number: journey.phone_number,
+      customer_name: journey.customer_name,
       insights: journey.insights,
       events: journey.events.map((e) => ({
         id: e.id,

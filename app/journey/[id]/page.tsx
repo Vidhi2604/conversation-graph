@@ -1,31 +1,31 @@
 import { notFound } from 'next/navigation'
-import type { Journey } from '@/lib/types'
 import JourneyView from '@/components/JourneyView'
+import { buildJourneyFromPhone } from '@/lib/enrichment'
 
 interface PageProps {
   params: { id: string }
 }
 
-async function fetchJourney(id: string): Promise<Journey | null> {
-  try {
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? 'http://localhost:3000'
-    const res = await fetch(`${baseUrl}/api/journey/${encodeURIComponent(id)}`, {
-      cache: 'no-store',
-    })
-    if (!res.ok) return null
-    return res.json() as Promise<Journey>
-  } catch {
-    return null
-  }
+function isNotFoundError(message: string): boolean {
+  return (
+    message.includes('No user found') ||
+    message.includes('AgentX 404') ||
+    /\b404\b/.test(message)
+  )
 }
 
 export default async function JourneyPage({ params }: PageProps) {
-  const { id } = params
-  const journey = await fetchJourney(id)
+  const phone = decodeURIComponent(params.id)
 
-  if (!journey) {
-    notFound()
+  try {
+    const journey = await buildJourneyFromPhone(phone)
+    return <JourneyView journey={journey} phone={phone} />
+  } catch (err) {
+    const message = err instanceof Error ? err.message : ''
+    console.error('[journey page]', phone, message)
+    if (isNotFoundError(message)) {
+      notFound()
+    }
+    throw err
   }
-
-  return <JourneyView journey={journey} journeyId={id} />
 }

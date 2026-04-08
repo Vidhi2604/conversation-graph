@@ -10,13 +10,13 @@ export default function HomePage() {
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault()
-    const id = inputValue.trim()
-    if (!id) {
-      setError('Please enter a Call ID or User ID.')
+    const phone = inputValue.trim().replace(/\s+/g, '')
+    if (!phone) {
+      setError('Please enter a phone number.')
       return
     }
     setError('')
-    router.push(`/journey/${encodeURIComponent(id)}`)
+    router.push(`/journey/${encodeURIComponent(phone)}`)
   }
 
   return (
@@ -33,14 +33,14 @@ export default function HomePage() {
         </h1>
 
         <p className="mb-3 text-base text-slate-400 leading-relaxed max-w-xl mx-auto">
-          Paste a Call ID or User ID. We reconstruct the full customer journey,
-          score every interaction, and tell you exactly what went wrong — and what to do next.
+          Enter a customer phone number. We reconstruct their full journey across every agent
+          and channel, score every interaction, and tell you exactly what went wrong — and what to do next.
         </p>
 
         <div className="flex items-center justify-center gap-6 mb-10 text-xs text-slate-500">
           <span className="flex items-center gap-1.5">
             <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
-            Journey reconstruction
+            Cross-agent journey
           </span>
           <span className="flex items-center gap-1.5">
             <span className="h-1.5 w-1.5 rounded-full bg-purple-400" />
@@ -62,7 +62,7 @@ export default function HomePage() {
               type="text"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
-              placeholder="Enter Call ID or User ID..."
+              placeholder="Enter customer phone number..."
               className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-slate-100 placeholder-slate-500 outline-none transition focus:border-sky-500 focus:ring-1 focus:ring-sky-500"
               autoFocus
             />
@@ -79,10 +79,10 @@ export default function HomePage() {
         <p className="mt-6 text-xs text-slate-600">
           Try the demo:{' '}
           <button
-            onClick={() => setInputValue('call_demo_001')}
+            onClick={() => setInputValue('8349444614')}
             className="text-sky-600 hover:text-sky-400 underline underline-offset-2"
           >
-            call_demo_001
+            8349444614
           </button>
         </p>
 

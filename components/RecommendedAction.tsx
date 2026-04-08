@@ -3,10 +3,10 @@
 import { useState, useEffect } from 'react'
 
 interface RecommendedActionProps {
-  journeyId: string
+  phone: string
 }
 
-export default function RecommendedAction({ journeyId }: RecommendedActionProps) {
+export default function RecommendedAction({ phone }: RecommendedActionProps) {
   const [recommendation, setRecommendation] = useState<string>('')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
@@ -19,7 +19,7 @@ export default function RecommendedAction({ journeyId }: RecommendedActionProps)
         const res = await fetch('/api/recommend', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ journey_id: journeyId }),
+          body: JSON.stringify({ phone }),
         })
         if (!res.ok) throw new Error()
         const data = (await res.json()) as { recommendation: string }
@@ -31,7 +31,7 @@ export default function RecommendedAction({ journeyId }: RecommendedActionProps)
       }
     }
     fetch_()
-  }, [journeyId])
+  }, [phone])
 
   return (
     <div className="rounded-xl border border-amber-800/50 bg-amber-950/30 overflow-hidden">

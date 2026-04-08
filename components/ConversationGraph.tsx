@@ -13,6 +13,7 @@ import ReactFlow, {
 } from 'reactflow'
 import 'reactflow/dist/style.css'
 import type { ConversationEvent } from '@/lib/types'
+import { formatShortMonthDayUtc } from '@/lib/format-date'
 
 interface ConversationGraphProps {
   events: ConversationEvent[]
@@ -30,10 +31,12 @@ const EVENT_ICONS: Record<string, string> = {
 }
 
 const OUTCOME_BG: Record<string, string> = {
-  converted: '#14532d',
+  completed: '#14532d',
   dropped: '#450a0a',
+  transferred: '#422006',
   follow_up_needed: '#422006',
   in_progress: '#172554',
+  failed: '#450a0a',
 }
 
 function buildNodesAndEdges(
@@ -44,8 +47,8 @@ function buildNodesAndEdges(
     (a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime()
   )
 
-  const dropOffId = sorted.find((e) => e.outcome === 'dropped')?.id
-  const conversionId = sorted.find((e) => e.outcome === 'converted')?.id
+  const dropOffId = sorted.find((e) => e.outcome === 'dropped' || e.outcome === 'failed')?.id
+  const conversionId = sorted.find((e) => e.outcome === 'completed')?.id
 
   const nodes: Node[] = sorted.map((event, index) => {
     const isSelected = event.id === selectedEventId
@@ -123,10 +126,7 @@ function buildNodeLabel(
   isConversion: boolean
 ): React.ReactNode {
   const icon = EVENT_ICONS[event.type] ?? '•'
-  const date = new Date(event.timestamp).toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-  })
+  const date = formatShortMonthDayUtc(event.timestamp)
 
   return (
     <div className="flex items-center gap-3">
@@ -134,7 +134,7 @@ function buildNodeLabel(
       <div className="text-left flex-1">
         <div className="flex items-center gap-1.5">
           <span className="text-xs font-semibold text-slate-200 capitalize">{event.type}</span>
-          <span className="text-slate-500 text-xs font-normal">· {event.channel}</span>
+          <span className="text-slate-500 text-xs font-normal">· {event.agent_name}</span>
           {isDropOff && (
             <span className="ml-1 rounded-full bg-red-900 px-1.5 py-0.5 text-xs font-semibold text-red-400">
               drop
@@ -142,7 +142,7 @@ function buildNodeLabel(
           )}
           {isConversion && (
             <span className="ml-1 rounded-full bg-emerald-900 px-1.5 py-0.5 text-xs font-semibold text-emerald-400">
-              converted
+              completed
             </span>
           )}
         </div>
@@ -172,6 +172,15 @@ export default function ConversationGraph({
   selectedEventId,
   onNodeClick,
 }: ConversationGraphProps) {
+  if (events.length === 0) {
+    return (
+      <div className="flex h-[min(400px,50vh)] min-h-[200px] items-center justify-center px-6 text-center text-sm text-slate-500">
+        This customer is recognized in the workspace but has no voice calls logged yet, so there is
+        no timeline to show.
+      </div>
+    )
+  }
+
   const { nodes: initialNodes, edges: initialEdges } = buildNodesAndEdges(
     events,
     selectedEventId
