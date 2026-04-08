@@ -1,0 +1,422 @@
+{
+  "user_id": "u_demo_001",
+  "call_id": "call_demo_001",
+  "enriched_at": "2024-01-12T14:30:00Z",
+  "events": [
+    {
+      "id": "e_001",
+      "type": "click",
+      "channel": "ad",
+      "timestamp": "2024-01-10T09:15:00Z",
+      "intent": "inquiry",
+      "sentiment": "neutral",
+      "outcome": null,
+      "metadata": {
+        "ad_campaign": "Q1_Growth_Campaign",
+        "ad_type": "google_search",
+        "landing_page": "/pricing",
+        "crm_actions": [
+          {
+            "action": "contact_lookup",
+            "trigger": "UTM param matched existing email in HubSpot",
+            "result": "Contact found: Arjun Mehta (ID: hs_9823)",
+            "fields_pulled": ["email", "company", "deal_stage", "last_activity"]
+          },
+          {
+            "action": "activity_logged",
+            "trigger": "Page visit on /pricing",
+            "result": "Activity 'Ad Click — Q1_Growth_Campaign' logged to contact timeline",
+            "fields_pushed": ["activity_type", "source", "landing_page", "timestamp"]
+          },
+          {
+            "action": "lead_score_updated",
+            "trigger": "High-intent page visited (/pricing)",
+            "result": "Lead score updated: 42 → 58",
+            "fields_pushed": ["lead_score"]
+          }
+        ],
+        "data_exchange": {
+          "pulled": {
+            "contact_name": "Arjun Mehta",
+            "company": "Finova Labs",
+            "current_deal_stage": "Lead",
+            "last_activity_days_ago": 14
+          },
+          "pushed": {
+            "activity": "Ad click via Google Search",
+            "landing_page": "/pricing",
+            "lead_score": 58
+          }
+        }
+      }
+    },
+    {
+      "id": "e_002",
+      "type": "chat",
+      "channel": "whatsapp",
+      "timestamp": "2024-01-10T09:32:00Z",
+      "intent": "pricing",
+      "sentiment": "positive",
+      "outcome": null,
+      "transcript_snippet": "Hi, I saw your ad and I'm interested in learning more about your enterprise plans. Can you share pricing details?",
+      "metadata": {
+        "response_time_seconds": 45,
+        "messages_exchanged": 6,
+        "crm_actions": [
+          {
+            "action": "contact_lookup",
+            "trigger": "WhatsApp phone number matched CRM record",
+            "result": "Contact confirmed: Arjun Mehta (hs_9823)",
+            "fields_pulled": ["phone", "email", "deal_stage", "assigned_rep"]
+          },
+          {
+            "action": "conversation_logged",
+            "trigger": "Chat session ended",
+            "result": "6-message WhatsApp thread saved to contact timeline",
+            "fields_pushed": ["channel", "message_count", "intent", "sentiment", "response_time_seconds"]
+          },
+          {
+            "action": "deal_created",
+            "trigger": "Pricing intent detected",
+            "result": "Deal created: 'Finova Labs — Enterprise' (deal_id: deal_4421), Stage: Qualified",
+            "fields_pushed": ["deal_name", "company", "stage", "source", "created_from"]
+          },
+          {
+            "action": "task_created",
+            "trigger": "No rep assigned for pricing inquiry",
+            "result": "Task created: 'Follow up on enterprise pricing — Arjun Mehta', due in 1 hour",
+            "fields_pushed": ["task_type", "due_at", "assigned_to", "linked_contact"]
+          }
+        ],
+        "data_exchange": {
+          "pulled": {
+            "contact_name": "Arjun Mehta",
+            "assigned_rep": "Unassigned",
+            "deal_stage": "Lead",
+            "open_tasks": 0
+          },
+          "pushed": {
+            "new_deal": "Finova Labs — Enterprise (Stage: Qualified)",
+            "conversation_logged": "6 messages, WhatsApp",
+            "intent_tag": "pricing",
+            "task_created": "Follow up on enterprise pricing — due in 1hr"
+          }
+        }
+      }
+    },
+    {
+      "id": "e_003",
+      "type": "call",
+      "channel": "phone",
+      "timestamp": "2024-01-10T11:00:00Z",
+      "intent": "demo",
+      "sentiment": "negative",
+      "outcome": "dropped",
+      "transcript_snippet": "Agent: Hi, thanks for reaching out! How can I help you today? Customer: I wanted to understand your pricing for a team of 50. Agent: Sure, let me pull that up — so our base tier starts at... actually hold on, let me transfer you to our sales team. Customer: I've already been transferred twice. This is frustrating. Agent: I'm sorry about that, let me see what I can do...",
+      "transcript": "Agent: Hi, thanks for reaching out! How can I help you today?\nCustomer: I wanted to understand your pricing for a team of 50 people and see if a demo is possible this week.\nAgent: Sure, let me pull that up — so our base tier starts at... actually hold on, let me transfer you to our sales team who handles enterprise accounts.\nCustomer: I've already been transferred twice today. This is really frustrating. Can't you just answer my question?\nAgent: I understand, I'm really sorry about that. Unfortunately pricing for teams above 20 is handled by our enterprise team specifically.\nCustomer: Fine. Can you at least tell me when they're available?\nAgent: They should be available tomorrow morning. I'll leave a note.\nCustomer: Okay but no one called me back last time either.\nAgent: I'll flag this as high priority. Is this the best number to reach you?\nCustomer: Yes but honestly if I don't hear back by tomorrow I'm going with a competitor.",
+      "qa": {
+        "score": 48,
+        "feedback": [
+          "Agent attempted two unnecessary transfers, damaging customer trust significantly.",
+          "No proactive ownership taken — customer had to repeatedly ask for next steps.",
+          "Agent did show empathy verbally but lacked ability to resolve the issue directly."
+        ],
+        "breakdown": {
+          "greeting": 70,
+          "empathy": 55,
+          "clarity": 40,
+          "objection_handling": 30,
+          "closing": 45
+        }
+      },
+      "metadata": {
+        "duration_seconds": 312,
+        "agent_id": "agent_042",
+        "agent_name": "Rahul S.",
+        "call_recording_url": null,
+        "crm_actions": [
+          {
+            "action": "contact_screen_opened",
+            "trigger": "Inbound call matched phone number in CRM",
+            "result": "Agent shown: Arjun Mehta, Finova Labs, deal stage Qualified, last activity 1.5hr ago",
+            "fields_pulled": ["contact_name", "company", "deal_stage", "last_activity", "open_tasks", "notes"]
+          },
+          {
+            "action": "call_logged",
+            "trigger": "Call ended",
+            "result": "Call activity logged (312s, agent_042, outcome: dropped)",
+            "fields_pushed": ["duration", "agent_id", "outcome", "call_timestamp", "disposition"]
+          },
+          {
+            "action": "deal_stage_unchanged",
+            "trigger": "Call ended with no positive outcome",
+            "result": "Deal 'Finova Labs — Enterprise' remains at Qualified. No stage change triggered.",
+            "fields_pulled": ["deal_id", "current_stage"],
+            "fields_pushed": []
+          },
+          {
+            "action": "note_added",
+            "trigger": "Agent manually added note post-call",
+            "result": "Note: 'Customer frustrated with transfers, flagged as high priority for enterprise team callback tomorrow morning'",
+            "fields_pushed": ["note_body", "created_by", "linked_deal"]
+          },
+          {
+            "action": "sentiment_flag",
+            "trigger": "Negative sentiment detected post-call analysis",
+            "result": "Contact tagged: 'at_risk', alert sent to team lead",
+            "fields_pushed": ["contact_tag", "alert_type", "triggered_by"]
+          }
+        ],
+        "data_exchange": {
+          "pulled": {
+            "contact_name": "Arjun Mehta",
+            "company": "Finova Labs",
+            "deal_stage": "Qualified",
+            "last_activity": "WhatsApp inquiry 1.5hr ago",
+            "open_tasks": 1,
+            "notes": "Interested in enterprise plan for 50 users"
+          },
+          "pushed": {
+            "call_logged": "312s, disposition: dropped",
+            "note": "High priority — frustrated with transfers",
+            "contact_tag": "at_risk",
+            "deal_stage": "No change (Qualified)"
+          }
+        }
+      }
+    },
+    {
+      "id": "e_004",
+      "type": "chat",
+      "channel": "whatsapp",
+      "timestamp": "2024-01-11T10:05:00Z",
+      "intent": "follow_up",
+      "sentiment": "neutral",
+      "outcome": "follow_up_needed",
+      "transcript_snippet": "Just following up on yesterday's call — has your enterprise team been in touch? I'm still interested but running out of time to decide.",
+      "metadata": {
+        "initiated_by": "customer",
+        "response_time_seconds": 180,
+        "crm_actions": [
+          {
+            "action": "contact_lookup",
+            "trigger": "Inbound WhatsApp from known number",
+            "result": "Contact loaded: Arjun Mehta. Tag 'at_risk' flagged on screen.",
+            "fields_pulled": ["contact_name", "tags", "last_call_outcome", "open_tasks", "assigned_rep"]
+          },
+          {
+            "action": "task_marked_overdue",
+            "trigger": "Existing follow-up task past due (created yesterday, no completion logged)",
+            "result": "Task 'Follow up on enterprise pricing' marked OVERDUE. Escalation triggered to manager.",
+            "fields_pulled": ["task_id", "due_at", "status"],
+            "fields_pushed": ["status", "escalation_flag"]
+          },
+          {
+            "action": "conversation_logged",
+            "trigger": "Chat session ended",
+            "result": "Customer re-engagement logged. Intent: follow_up. Tone: neutral-urgent.",
+            "fields_pushed": ["channel", "initiated_by", "intent", "sentiment", "message_count"]
+          },
+          {
+            "action": "deal_stage_updated",
+            "trigger": "Re-engagement after drop — risk of churn",
+            "result": "Deal stage: Qualified → Negotiation. Priority set to High.",
+            "fields_pushed": ["deal_stage", "priority", "updated_reason"]
+          }
+        ],
+        "data_exchange": {
+          "pulled": {
+            "contact_tags": ["at_risk"],
+            "last_call_outcome": "dropped",
+            "open_tasks": 1,
+            "task_status": "OVERDUE",
+            "assigned_rep": "Unassigned"
+          },
+          "pushed": {
+            "task_status": "OVERDUE + escalated to manager",
+            "deal_stage": "Negotiation (upgraded from Qualified)",
+            "deal_priority": "High",
+            "re_engagement_logged": true
+          }
+        }
+      }
+    },
+    {
+      "id": "e_005",
+      "type": "call",
+      "channel": "phone",
+      "timestamp": "2024-01-12T10:30:00Z",
+      "intent": "pricing",
+      "sentiment": "positive",
+      "outcome": "converted",
+      "transcript_snippet": "Agent (Sarah): Hi, I'm Sarah from the enterprise team. I saw your note and I wanted to personally reach out. I have the full pricing breakdown ready and I'd love to set up a demo this week. Customer: Finally! Yes, let's do it.",
+      "transcript": "Agent (Sarah): Hi, am I speaking with the right person? I'm Sarah from the enterprise sales team. I saw the note about your inquiry — I'm sorry for the delay and I wanted to personally make sure I got you sorted.\nCustomer: Yes, hi Sarah. I was about to give up honestly.\nAgent (Sarah): I completely understand and that's not the experience we want you to have. I have your requirements pulled up — a team of 50, looking at enterprise plan with demo access. Is that right?\nCustomer: Exactly. Can you just tell me the price now?\nAgent (Sarah): Absolutely. For a team of 50, our enterprise plan is $4,800 per year. That includes unlimited workflows, priority support, and a dedicated account manager. I can also offer a 14-day trial.\nCustomer: That's actually reasonable. Can we set up the demo this week?\nAgent (Sarah): I have Thursday at 2pm or Friday at 11am — which works better for you?\nCustomer: Thursday works. Let's lock that in.\nAgent (Sarah): Perfect. I'll send a calendar invite right now. Is there anything else you'd like covered in the demo?\nCustomer: Just make sure we cover integrations with Salesforce.\nAgent (Sarah): Absolutely, noted. See you Thursday!",
+      "qa": {
+        "score": 91,
+        "feedback": [
+          "Sarah immediately acknowledged the previous poor experience — excellent recovery.",
+          "Clear, confident pricing delivery with no unnecessary escalation.",
+          "Strong close with concrete next steps and proactive follow-through."
+        ],
+        "breakdown": {
+          "greeting": 95,
+          "empathy": 92,
+          "clarity": 95,
+          "objection_handling": 88,
+          "closing": 95
+        }
+      },
+      "metadata": {
+        "duration_seconds": 487,
+        "agent_id": "agent_017",
+        "agent_name": "Sarah K.",
+        "call_recording_url": null,
+        "crm_actions": [
+          {
+            "action": "contact_screen_opened",
+            "trigger": "Outbound call initiated by Sarah K. from CRM task",
+            "result": "Full contact history loaded: Arjun Mehta, 3 prior touchpoints, at_risk tag, overdue task, deal stage Negotiation",
+            "fields_pulled": ["contact_name", "company", "deal_stage", "tags", "all_activities", "notes", "open_tasks"]
+          },
+          {
+            "action": "call_logged",
+            "trigger": "Call ended (converted)",
+            "result": "Call activity logged (487s, agent_017, outcome: converted, demo booked)",
+            "fields_pushed": ["duration", "agent_id", "outcome", "disposition", "demo_booked"]
+          },
+          {
+            "action": "deal_stage_updated",
+            "trigger": "Demo booked during call",
+            "result": "Deal stage: Negotiation → Demo Scheduled. Close date set: Jan 31, 2024.",
+            "fields_pushed": ["deal_stage", "close_date", "next_step"]
+          },
+          {
+            "action": "contact_tag_updated",
+            "trigger": "Positive outcome after at_risk flag",
+            "result": "Tag 'at_risk' removed. Tag 'demo_scheduled' added.",
+            "fields_pushed": ["tags_removed", "tags_added"]
+          },
+          {
+            "action": "task_completed",
+            "trigger": "Follow-up call completed successfully",
+            "result": "Overdue task 'Follow up on enterprise pricing' marked complete.",
+            "fields_pushed": ["task_status", "completed_by", "completed_at"]
+          },
+          {
+            "action": "note_added",
+            "trigger": "Post-call auto-summary",
+            "result": "Note: 'Demo booked Thu Jan 18 2pm. Customer wants Salesforce integration covered. Enterprise plan $4,800/yr discussed.'",
+            "fields_pushed": ["note_body", "created_by", "linked_deal"]
+          }
+        ],
+        "data_exchange": {
+          "pulled": {
+            "contact_name": "Arjun Mehta",
+            "company": "Finova Labs",
+            "deal_stage": "Negotiation",
+            "tags": ["at_risk"],
+            "prior_touchpoints": 3,
+            "last_note": "High priority — frustrated with transfers"
+          },
+          "pushed": {
+            "call_logged": "487s, outcome: converted",
+            "deal_stage": "Demo Scheduled",
+            "close_date": "2024-01-31",
+            "tags_removed": ["at_risk"],
+            "tags_added": ["demo_scheduled"],
+            "task_completed": "Follow up on enterprise pricing",
+            "note": "Demo Thu Jan 18 2pm, Salesforce integration, $4,800/yr"
+          }
+        }
+      }
+    },
+    {
+      "id": "e_006",
+      "type": "email",
+      "channel": "email",
+      "timestamp": "2024-01-12T10:52:00Z",
+      "intent": "follow_up",
+      "sentiment": "positive",
+      "outcome": "in_progress",
+      "transcript_snippet": "Hi! As promised, here's your calendar invite for Thursday's demo. I've also attached our enterprise overview deck. Looking forward to showing you around!",
+      "metadata": {
+        "email_type": "confirmation",
+        "subject": "Your demo is confirmed — Thu Jan 18, 2pm",
+        "attachments": ["enterprise_overview.pdf", "calendar_invite.ics"],
+        "crm_actions": [
+          {
+            "action": "email_logged",
+            "trigger": "Outbound email sent via CRM sequence",
+            "result": "Email 'Demo confirmation + materials' logged to contact timeline and deal activity",
+            "fields_pushed": ["email_subject", "email_type", "attachments", "sent_at", "linked_deal"]
+          },
+          {
+            "action": "sequence_step_advanced",
+            "trigger": "Demo booking confirmed",
+            "result": "Contact moved to sequence step 4: 'Pre-demo reminder' — scheduled for Jan 17, 9am",
+            "fields_pushed": ["sequence_step", "next_touch_scheduled_at"]
+          },
+          {
+            "action": "deal_activity_updated",
+            "trigger": "Email sent",
+            "result": "Deal 'Finova Labs — Enterprise' last activity updated to now",
+            "fields_pushed": ["last_activity_at", "last_activity_type"]
+          }
+        ],
+        "data_exchange": {
+          "pulled": {
+            "contact_email": "arjun@finova.io",
+            "deal_name": "Finova Labs — Enterprise",
+            "demo_date": "Thu Jan 18, 2pm"
+          },
+          "pushed": {
+            "email_logged": "Demo confirmation + 2 attachments",
+            "sequence_step": "Step 4 — Pre-demo reminder scheduled Jan 17",
+            "deal_last_activity": "Email sent Jan 12, 10:52am"
+          }
+        }
+      }
+    }
+  ],
+  "insights": {
+    "total_touchpoints": 6,
+    "entry_point": {
+      "id": "e_001",
+      "type": "click",
+      "channel": "ad",
+      "timestamp": "2024-01-10T09:15:00Z",
+      "intent": "inquiry",
+      "sentiment": "neutral",
+      "outcome": null
+    },
+    "drop_off_point": {
+      "id": "e_003",
+      "type": "call",
+      "channel": "phone",
+      "timestamp": "2024-01-10T11:00:00Z",
+      "intent": "demo",
+      "sentiment": "negative",
+      "outcome": "dropped"
+    },
+    "conversion_point": {
+      "id": "e_005",
+      "type": "call",
+      "channel": "phone",
+      "timestamp": "2024-01-12T10:30:00Z",
+      "intent": "pricing",
+      "sentiment": "positive",
+      "outcome": "converted"
+    },
+    "re_entry_point": {
+      "id": "e_004",
+      "type": "chat",
+      "channel": "whatsapp",
+      "timestamp": "2024-01-11T10:05:00Z",
+      "intent": "follow_up",
+      "sentiment": "neutral",
+      "outcome": "follow_up_needed"
+    },
+    "overall_sentiment": "positive",
+    "journey_outcome": "converted"
+  }
+}
